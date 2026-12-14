@@ -15,7 +15,8 @@
     "check": "astro check && tsc --noEmit",
     "test": "bun test src",
     "format": "prettier --write \"{src,scripts}/**/*.{ts,css,astro}\" astro.config.mjs package.json tsconfig.json",
-    "format:check": "prettier --check \"{src,scripts}/**/*.{ts,css,astro}\" astro.config.mjs package.json tsconfig.json"
+    "format:check": "prettier --check \"{src,scripts}/**/*.{ts,css,astro}\" astro.config.mjs package.json tsconfig.json",
+    "plates": "bun scripts/plates.ts"
   },
   "dependencies": {
     "astro": "7.5.0",

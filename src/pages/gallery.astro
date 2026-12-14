@@ -1,0 +1,415 @@
+---
+import Page from '../layouts/Page.astro'
+import { routes } from '../lib/site'
+import { labels, plates, imageAlt, number } from '../gallery/plates'
+
+const copy = labels.en
+const first = plates[0]
+const full = `plates/${first.image}.jpg`
+---
+
+<Page title={`${copy.heading} · ${first.en[0]}`} theme="#0e1a1c">
+  <main>
+    <header>
+      <a id="home" href={routes.home}>
+        <span aria-hidden="true">←</span>
+        <span>{copy.home}</span>
+      </a>
+      <button id="language" lang="zh-Hans" aria-keyshortcuts="L" aria-label={labels['zh-Hans'].switchTo}>
+        {labels['zh-Hans'].toggle}
+      </button>
+    </header>
+
+    <figure>
+      <a id="open" href={full} title={copy.open} target="_blank" rel="noopener">
+        <img id="plate" src={full} alt={imageAlt(0, 'en')} fetchpriority="high" />
+      </a>
+    </figure>
+
+    <aside>
+      <div class="heading">
+        <h1>{copy.heading}</h1>
+        <small>
+          <span id="credit">{copy.credit}</span>
+          <a
+            id="author"
+            href="https://www.lightspeedmagazine.com/fiction/exhalation/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {copy.author}
+          </a>
+        </small>
+      </div>
+      <nav aria-label={copy.nav}>
+        {plates.map((plate, index) => (
+          <button aria-current={index === 0 ? 'true' : undefined}>
+            <span class="number">{number(index + 1)}</span>
+            <img
+              src={`plates/${plate.image}.jpg`}
+              width="60"
+              height="40"
+              alt=""
+              decoding="async"
+              fetchpriority="low"
+            />
+            <span class="name">{plate.en[0]}</span>
+          </button>
+        ))}
+      </nav>
+      <section>
+        <p id="caption" aria-live="polite">
+          {first.en[1]}
+        </p>
+        <div class="controls">
+          <a id="full" href={full} target="_blank" rel="noopener">
+            <span>{copy.full}</span> ↗
+          </a>
+          <div>
+            <button id="prev" aria-label={copy.prev} aria-keyshortcuts="ArrowLeft">
+              ←
+            </button>
+            <span id="count">
+              {number(1)} / {number(plates.length)}
+            </span>
+            <button id="next" aria-label={copy.next} aria-keyshortcuts="ArrowRight">
+              →
+            </button>
+          </div>
+        </div>
+      </section>
+      <a id="play" href={routes.workshop}>
+        <span>{copy.workshop}</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </aside>
+  </main>
+  <script>
+    import '../gallery/play'
+  </script>
+</Page>
+
+<style>
+  :global(body) {
+    --ink: #f6efdb;
+    --muted: #bac7be;
+    --gold: #ebc689;
+    --rule: #d2b9833d;
+    --edge: clamp(22px, 2.5vw, 48px);
+    --sans: 'DM Sans', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    --serif: Cormorant, 'Songti SC', 'Noto Serif CJK SC', Georgia, serif;
+    margin: 0;
+    color: var(--ink);
+    background: #0e1a1c;
+    font: 500 18px/1.35 var(--serif);
+  }
+  * {
+    box-sizing: border-box;
+  }
+  main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(340px, 29vw, 490px);
+    grid-template-rows: auto minmax(0, 1fr);
+    height: 100dvh;
+  }
+  button,
+  a {
+    color: inherit;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    font: inherit;
+    text-decoration: none;
+  }
+  button:focus-visible,
+  a:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+  #open:focus-visible {
+    outline-offset: -3px;
+  }
+  figure {
+    grid-area: 1 / 1 / -1 / 2;
+    margin: 0;
+    min-height: 0;
+    background: #05090a;
+  }
+  #open,
+  #plate {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  #plate {
+    object-fit: contain;
+    cursor: zoom-in;
+  }
+  header,
+  aside {
+    border-left: 1px solid var(--rule);
+  }
+  header,
+  .heading,
+  .controls,
+  #play {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  header {
+    padding: clamp(15px, 3.1vh, 34px) var(--edge) 0;
+  }
+  header,
+  small,
+  .controls,
+  .number,
+  #play {
+    font: 600 12px/1.45 var(--sans);
+    letter-spacing: 0.06em;
+    color: var(--gold);
+  }
+  #home {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 38px;
+  }
+  #home span:first-child,
+  #play span:last-child {
+    font:
+      20px Georgia,
+      serif;
+  }
+  #language {
+    min-width: 48px;
+    min-height: 36px;
+    padding: 0 10px;
+    border: 1px solid #eac08570;
+    border-radius: 3px;
+  }
+  #language:hover,
+  #play:hover {
+    background: #eac08512;
+    border-color: var(--gold);
+  }
+  aside {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(14px, 2.4vh, 28px);
+    padding: clamp(16px, 2.2vh, 34px) var(--edge) clamp(22px, 3.4vh, 44px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--rule) transparent;
+  }
+  .heading {
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 7px;
+  }
+  h1 {
+    font-size: clamp(42px, 3.6vw, 60px);
+    font-weight: 500;
+    font-style: italic;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    margin: 0;
+  }
+  h1:lang(zh-Hans) {
+    letter-spacing: 0.1em;
+    line-height: 1.12;
+    font-style: normal;
+    font-size: 36px;
+  }
+  small {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+  }
+  small:lang(zh-Hans),
+  header:lang(zh-Hans),
+  #full:lang(zh-Hans) {
+    font-size: 13px;
+  }
+  nav {
+    border-top: 1px solid var(--rule);
+  }
+  nav button {
+    text-align: left;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: 14px;
+    padding: clamp(6px, 1.1vh, 14px) 0;
+    border-bottom: 1px solid var(--rule);
+    color: var(--muted);
+    font-size: clamp(18px, 1.42vw, 22px);
+  }
+  nav button:lang(zh-Hans) {
+    font-size: 16px;
+    letter-spacing: 0.045em;
+  }
+  .number {
+    color: #91a6a4;
+    font-size: 10px;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+  }
+  nav img {
+    width: clamp(42px, 4vw, 65px);
+    height: clamp(28px, 4.6vh, 44px);
+    object-fit: cover;
+    opacity: 0.68;
+  }
+  nav button[aria-current],
+  nav button[aria-current] .number,
+  nav button:hover {
+    color: var(--gold);
+  }
+  nav button[aria-current] img {
+    box-shadow: 0 0 0 1px var(--gold);
+    opacity: 1;
+  }
+  p {
+    color: #dae2da;
+    margin: 0 0 10px;
+    font-size: clamp(18px, 1.4vw, 22px);
+    line-height: 1.42;
+  }
+  p:lang(zh-Hans) {
+    font-size: 16px;
+    line-height: 1.7;
+  }
+  .controls div {
+    display: flex;
+    align-items: center;
+    color: var(--muted);
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+  }
+  .controls button {
+    color: var(--ink);
+    font:
+      21px/1 Georgia,
+      serif;
+    width: 44px;
+    height: 44px;
+  }
+  .controls button:hover,
+  a:hover {
+    color: white;
+  }
+  #play {
+    margin-top: auto;
+    border: 1px solid #eac0856b;
+    border-radius: 3px;
+    justify-content: center;
+    min-height: 43px;
+    font-size: 14px;
+  }
+  @media (max-height: 780px) and (min-width: 801px) {
+    header {
+      padding-top: 12px;
+    }
+    aside {
+      padding-block: 10px 17px;
+      gap: 12px;
+    }
+    nav button {
+      padding: 6px 0;
+    }
+    nav img {
+      height: 30px;
+    }
+    h1 {
+      font-size: 39px;
+    }
+    p {
+      margin-bottom: 2px;
+    }
+  }
+  @media (max-width: 800px) {
+    main {
+      display: flex;
+      flex-direction: column;
+      height: auto;
+    }
+    header,
+    aside {
+      border: none;
+    }
+    header {
+      padding: 10px 18px;
+    }
+    figure {
+      height: min(87vw, 52dvh);
+    }
+    aside {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      overflow: visible;
+      padding: 16px 18px 24px;
+      gap: 14px 8px;
+    }
+    .heading {
+      grid-area: 2 / 1;
+      flex-direction: column;
+      gap: 3px;
+    }
+    h1,
+    h1:lang(zh-Hans) {
+      font-size: 31px;
+    }
+    section {
+      grid-area: 1 / 1 / 2 / -1;
+    }
+    #play {
+      grid-area: 2 / 2;
+      align-self: center;
+      font-size: 13px;
+      padding: 0 10px;
+      margin: 0;
+      gap: 7px;
+    }
+    p,
+    p:lang(zh-Hans) {
+      margin: 0;
+      font-size: 16px;
+    }
+    nav {
+      grid-area: 3 / 1 / 4 / -1;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 14px;
+    }
+    nav button {
+      gap: 8px;
+      font-size: 16px;
+      min-height: 54px;
+      line-height: 1.1;
+    }
+    nav button:lang(zh-Hans) {
+      font-size: 14px;
+      line-height: 1.45;
+    }
+    nav img {
+      width: 35px;
+      height: 32px;
+    }
+    .number {
+      display: none;
+    }
+  }
+  @media (max-width: 350px) {
+    #play {
+      font-size: 12px;
+      padding-inline: 7px;
+    }
+    #play span:last-child {
+      display: none;
+    }
+  }
+</style>
