@@ -1,0 +1,15 @@
+Exhalation
+Copyright 2026 Exhalation contributors
+
+The software, including the Blender scripts, is licensed under the Apache License, Version 2.0 (LICENSE).
+The project's original illustrations, models, renders, music, narrative text, translations and documentation are licensed under Creative Commons Attribution 4.0 International (LICENSES/CC-BY-4.0.txt).
+This distinction applies to creative content embedded in source files, including the scores and dialogue.
+For attribution, credit “Exhalation contributors”, identify the work, link to https://creativecommons.org/licenses/by/4.0/ and indicate any changes.
+
+The games are independent works inspired by Ted Chiang's short story “Exhalation”.
+Neither project license covers the original story or third-party works.
+The city panoramas were generated with OpenAI image generation.
+
+Three.js and the meshoptimizer decoder are distributed under their respective MIT licenses.
+Cormorant Garamond and DM Sans are distributed under the SIL Open Font License 1.1.
+The website build includes these notices in licenses.txt and in the standalone HTML files.

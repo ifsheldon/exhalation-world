@@ -1,0 +1,25 @@
+# Dependencies, framework state and local tools
+node_modules/
+.astro/
+.cache/
+.playwright-mcp/
+.DS_Store
+.env
+.env.*
+!.env.example
+
+# Static site and standalone exports
+/dist/
+/index.html
+/air-post.html
+/fourth-note.html
+/gallery.html
+
+# Local Blender builds, unprocessed renders and recordings
+__pycache__/
+*.blend[1-9]*
+/Exhalation.blend
+/drafts/
+/renders/
+/Inspection.mp4
+/The Fourth Note.m4a
