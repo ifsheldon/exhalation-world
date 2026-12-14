@@ -67,6 +67,13 @@ async function standalone(page: string) {
         el.remove()
       },
     })
+    .on('a[href^="plates/"]', {
+      element(el) {
+        // The standalone gallery creates Blob links from its embedded images.
+        // The web-only plates directory does not travel with this file.
+        el.removeAttribute('href')
+      },
+    })
     .on('img[src]', {
       async element(el) {
         el.setAttribute('src', await embed(el.getAttribute('src')!))
