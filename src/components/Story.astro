@@ -1,0 +1,62 @@
+---
+import { getImage } from 'astro:assets'
+import courier from '../assets/pip.png'
+import { routes } from '../lib/site'
+import Line from './Line.astro'
+
+type Pair = { en: string; zh: string }
+interface Props {
+  game: 'post' | 'workshop'
+  painting: ImageMetadata
+  kind: Pair
+  title: Pair
+  synopsis: Pair
+  action: Pair
+}
+const { game, painting, kind, title, synopsis, action } = Astro.props
+const scene = await getImage({ src: painting, width: 1440, format: 'webp', quality: 89 })
+const pip = game === 'post' && (await getImage({ src: courier, width: 800, format: 'webp', quality: 92 }))
+---
+
+<a
+  class:list={['story', game]}
+  href={routes[game]}
+  data-page={game}
+  aria-labelledby={game + '-name'}
+  aria-describedby={game + '-summary'}
+>
+  <div class="leaf">
+    <div class="picture" aria-hidden="true">
+      <img class="scene" src={scene.src} alt="" fetchpriority="high" />
+      {pip && <img class="pip" src={pip.src} alt="" fetchpriority="high" />}
+    </div>
+    <div class="folio" aria-hidden="true">
+      <span>{game === 'post' ? 'I' : 'II'}</span>
+    </div>
+    <div class="caption">
+      <div class="kind">
+        <Line {...kind} />
+      </div>
+      <h2 id={game + '-name'}>
+        <Line {...title} />
+      </h2>
+      <p id={game + '-summary'}>
+        <Line {...synopsis} />
+      </p>
+      <div class="action">
+        <Line {...action} />
+        <svg aria-hidden="true" viewBox="0 0 36 16">
+          <path d="M1 8h33m-7-6 7 6-7 6" />
+          <path d="m21 5 3 3-3 3-3-3Z" />
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div aria-hidden="true" class="gilt"></div>
+  {['nw', 'ne', 'sw', 'se'].map((edge) => (
+    <svg class:list={['corner', edge]} viewBox="0 0 52 52" aria-hidden="true">
+      <path d="M2 49V18L18 2h31M8 42V20L20 8h22M2 30l6-10M30 2 20 8" />
+      <path d="m11.5 11.5 7 1-6 6zM27 8l4-2 4 2-4 2ZM8 27l-2 4 2 4 2-4Z" fill="currentColor" stroke="none" />
+    </svg>
+  ))}
+</a>

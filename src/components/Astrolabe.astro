@@ -1,0 +1,36 @@
+---
+const ticks = Array.from({ length: 61 }, (_, i) => i - 30)
+---
+
+<svg class="astrolabe" viewBox="0 0 480 86" fill="none" stroke="currentColor" aria-hidden="true">
+  <defs>
+    <linearGradient id="fade">
+      <stop stop-color="white" stop-opacity="0" />
+      <stop offset=".3" stop-color="white" />
+      <stop offset=".7" stop-color="white" />
+      <stop offset="1" stop-color="white" stop-opacity="0" />
+    </linearGradient>
+    <mask id="orbit">
+      <rect width="480" height="86" fill="url(#fade)" stroke="none" />
+    </mask>
+  </defs>
+  <g mask="url(#orbit)">
+    <path d="M0 51H211M269 51H480M75 56H182M298 56H405" stroke-width=".9" />
+    <path d="M16 80Q240 -32 464 80" opacity=".48" stroke-width=".75" />
+    <path d="M30 82Q240 -18 450 82" opacity=".4" stroke-dasharray="1 5" />
+    <path d="M160 51a116 116 0 0 1 160 0" opacity=".72" />
+    {ticks.map((t) => (
+      <path d={`M240 13v${t % 5 ? 2 : 5}`} transform={`rotate(${t * 1.3} 240 135)`} opacity=".72" />
+    ))}
+  </g>
+  <path d="m174 51 5-3 5 3-5 3ZM306 51l-5-3-5 3 5 3Z" fill="currentColor" />
+  <circle cx="240" cy="51" r="24" stroke-dasharray="1 3.18" />
+  <circle cx="240" cy="51" r="20" />
+  <g class="orbit">
+    <ellipse cx="240" cy="51" rx="10" ry="28" transform="rotate(45 240 51)" />
+    <ellipse cx="240" cy="51" rx="10" ry="28" transform="rotate(-45 240 51)" />
+  </g>
+  <path d="m240 25 3 22 13 4-13 3-3 23-3-23-13-3 13-4Z" fill="currentColor" stroke-width=".4" />
+  <circle cx="240" cy="51" r="3.5" fill="#092530" />
+  <circle cx="240" cy="51" r="1.5" fill="currentColor" />
+</svg>

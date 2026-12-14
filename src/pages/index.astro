@@ -1,0 +1,156 @@
+---
+import { getImage } from 'astro:assets'
+import Page from '../layouts/Page.astro'
+import Story from '../components/Story.astro'
+import Line from '../components/Line.astro'
+import Astrolabe from '../components/Astrolabe.astro'
+import dawn from '../games/air-post/art/dawn.jpg'
+import lab from '../games/fourth-note/cover.jpg'
+import town from '../games/air-post/art/night.jpg'
+import { routes } from '../lib/site'
+import '../hall/style.css'
+
+const skyline = await getImage({ src: town, format: 'webp', quality: 80 })
+---
+
+<Page
+  title="Exhalation · Two stories"
+  theme="#071925"
+  description="Explore a city powered by air in two playable stories inspired by Ted Chiang’s Exhalation."
+>
+  <div class="skyline" aria-hidden="true">
+    <img src={skyline.src} alt="" />
+    <div class="firmament"></div>
+    <canvas></canvas>
+  </div>
+  <header>
+    <nav aria-label="Exhalation">
+      <button id="about" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 6C9 4 5 3.6 2 4v15c4-.5 7 0 10 2 3-2 6-2.5 10-2V4c-3-.4-7 0-10 2Zm0 0v15M5 8l4 .7M5 12l4 .7M15 9l4-.7m-4 4.7 4-.7" />
+        </svg>
+        <Line en="About" zh="关于作品" />
+      </button>
+      <a href={routes.gallery} data-page="gallery">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="2" y="4" width="20" height="16" rx="2" />
+          <circle cx="8" cy="9" r="1.6" />
+          <path d="m3 17 5-4 3 2 5-6 6 7" />
+        </svg>
+        <Line en="Gallery" zh="图集" />
+      </a>
+    </nav>
+    <nav aria-label="Settings">
+      <button id="music" aria-pressed="false" aria-keyshortcuts="M">
+        <svg viewBox="0 0 26 22" aria-hidden="true">
+          <path d="M2 9v4" />
+          <path d="M7.5 5v12" />
+          <path d="M13 2v18" />
+          <path d="M18.5 6v10" />
+          <path d="M24 8v6" />
+        </svg>
+        <span class="sr">
+          <Line en="Menu music" zh="首页音乐" />
+        </span>
+      </button>
+      <i aria-hidden="true"></i>
+      <button id="language" aria-keyshortcuts="L">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.5" />
+          <ellipse cx="12" cy="12" rx="4.1" ry="9.5" />
+          <path d="M3 12h18" />
+        </svg>
+        <span>中文</span>
+      </button>
+    </nav>
+  </header>
+  <main>
+    <section class="masthead">
+      <Astrolabe />
+      <h1>
+        <Line en="Exhalation" zh="呼吸" />
+      </h1>
+      <p>
+        <Line en="Two stories inspired by Ted Chiang" zh="灵感源自特德·姜的同名小说" />
+      </p>
+    </section>
+    <div class="stories">
+      <Story
+        game="post"
+        painting={dawn}
+        kind={{ en: 'A flight in four letters', zh: '飞行叙事' }}
+        title={{ en: 'The Air Post', zh: '风邮局' }}
+        synopsis={{
+          en: 'Fly a mechanical swallow across the city to find out why the noon bell rang early.',
+          zh: '化身机械燕子，飞越穹顶下的城市，查明正午的钟声为何提前响起。',
+        }}
+        action={{ en: 'Take flight', zh: '开始送信' }}
+      />
+      <Story
+        game="workshop"
+        painting={lab}
+        kind={{ en: 'A 3D investigation', zh: '三维探索' }}
+        title={{ en: 'The Fourth Note', zh: '第四个音' }}
+        synopsis={{
+          en: 'Explore an anatomist’s workshop and look inside the machinery of a thought.',
+          zh: '跟随解剖学家观察他的大脑，用七项实验找回旋律中缺失的音符。',
+        }}
+        action={{ en: 'Enter the studio', zh: '进入工作室' }}
+      />
+    </div>
+    <footer>
+      <div class="keyboard">
+        <kbd>←</kbd>
+        <kbd>→</kbd>
+        <Line en="Choose" zh="选择故事" />
+        <i aria-hidden="true"></i>
+        <kbd>↵</kbd>
+        <Line en="Enter" zh="进入" />
+      </div>
+      <div class="touch">
+        <Line en="Choose a story" zh="请选择一段故事" />
+      </div>
+    </footer>
+  </main>
+  <dialog aria-labelledby="about-title">
+    <button id="close">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="m5 5 14 14M19 5 5 19" />
+      </svg>
+      <span class="sr">
+        <Line en="Close" zh="关闭" />
+      </span>
+    </button>
+    <h2 id="about-title">
+      <Line en="A city that runs on air" zh="一座靠空气运转的城市" />
+    </h2>
+    <p>
+      <Line
+        en="Inside a glass dome, every citizen is made of metal. The same breath that carries a melody can set a thought in motion."
+        zh="玻璃穹顶之下，居民都有一副金属身躯。送出一段歌声的气流，也能让一个念头开始流动。"
+      />
+    </p>
+    <p>
+      <Line
+        en="New to this world? Start with The Air Post. Four letters introduce the city and its inhabitants. The Fourth Note takes you closer, with seven experiments inside a working laboratory."
+        zh="第一次来这里，可以先玩《风邮局》，通过四封信认识这座城和城里的人。想亲手做实验，就从《第四个音》开始，走进工作室，探索思维的奥秘。"
+      />
+    </p>
+    <p>
+      <Line
+        en="These original games explore the central discovery in Ted Chiang’s short story Exhalation. You can play in either order. Each has its own save on this device."
+        zh="两款原创游戏都涉及特德·姜小说《呼吸》的核心发现。游玩顺序不限，进度在本机分别保存。"
+      />
+    </p>
+    <a
+      target="_blank"
+      rel="noopener noreferrer"
+      href="https://www.lightspeedmagazine.com/fiction/exhalation/"
+    >
+      <Line en="Read the original story" zh="阅读英文原作" /> ↗
+    </a>
+  </dialog>
+  <script>
+    import '../hall/play'
+  </script>
+</Page>
