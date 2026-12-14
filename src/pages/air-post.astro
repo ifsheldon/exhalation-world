@@ -1,0 +1,101 @@
+---
+import Page from '../layouts/Page.astro'
+import PostSymbols from '../components/PostSymbols.astro'
+import HomeLink from '../components/HomeLink.astro'
+import { routes } from '../lib/site'
+import { scenes } from '../games/air-post/letters'
+import '../games/air-post/style.css'
+import '../games/air-post/responsive.css'
+
+const images = import.meta.glob<string>('../games/air-post/art/*.jpg', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+})
+---
+
+<Page title="The Air Post · Exhalation" theme="#ffdfb9" bodyClass="loading">
+  <PostSymbols />
+  <div hidden>
+    {scenes.map((scene) => (
+      <img data-scene={scene} src={images['../games/air-post/art/' + scene + '.jpg']} alt="" />
+    ))}
+  </div>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div id="tint"></div>
+  <div id="flightLayer" aria-hidden="true">
+    <div id="swift" hidden>
+      <canvas></canvas>
+      <svg>
+        <use href="#wings" />
+      </svg>
+    </div>
+  </div>
+  <header>
+    <HomeLink />
+    <button class="brand" id="brand" data-do="home">
+      <svg aria-hidden="true">
+        <use href="#wings" />
+      </svg>
+      <span class="english">Exhalation</span>
+      <span class="chinese">呼吸</span>
+    </button>
+    <nav id="tools"></nav>
+  </header>
+  <div id="splash" hidden>
+    <section id="opening">
+      <div class="eyebrow english">A story in four letters</div>
+      <div class="eyebrow chinese">四封信的故事</div>
+      <h1 class="english">
+        The <i>Air</i> Post
+      </h1>
+      <h1 class="chinese">风邮局</h1>
+      <p class="english">My maker gave me two wings, one brass lung and a letter addressed to a clock.</p>
+      <p class="chinese">造我的人给了我一双翅膀，一只黄铜肺，还有一封写给钟的信。</p>
+      <div class="row">
+        <button data-do="begin" class="primary">
+          <svg aria-hidden="true">
+            <use href="#mail" />
+          </svg>
+          <span id="begin"></span>
+          <svg aria-hidden="true">
+            <use href="#arrow" />
+          </svg>
+        </button>
+        <button data-do="restart" id="restart" hidden class="link">
+          <span class="english">Start over</span>
+          <span class="chinese">重新开始</span>
+        </button>
+      </div>
+    </section>
+    <footer>
+      <span class="english">
+        Inspired by Ted Chiang’s <i>Exhalation</i>
+      </span>
+      <span class="chinese">灵感源自特德·姜的《呼吸》</span>
+      <a href={routes.workshop} id="workshop">
+        <span class="english">The Fourth Note</span>
+        <span class="chinese">第四个音</span>
+        <svg aria-hidden="true">
+          <use href="#arrow" />
+        </svg>
+      </a>
+    </footer>
+  </div>
+  <main>
+    <p id="waiting">The Air Post &nbsp; · &nbsp; 风邮局</p>
+  </main>
+  <div id="notice" role="status" hidden></div>
+  <dialog aria-labelledby="modalTitle"></dialog>
+  <noscript>This game needs JavaScript. 请启用 JavaScript。</noscript>
+  <script>
+    import '../games/air-post/play'
+  </script>
+</Page>
+
+<style>
+  .english:lang(zh-Hans),
+  .chinese:lang(en) {
+    display: none !important;
+  }
+</style>

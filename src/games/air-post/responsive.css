@@ -1,0 +1,449 @@
+@media (max-width: 1000px) {
+  :root {
+    --pad: 24px;
+  }
+  #opening {
+    left: 6.5%;
+  }
+  #opening p {
+    font-size: 21px;
+  }
+  .spread {
+    grid-template-columns: 1fr 1.06fr;
+  }
+  .cabinet {
+    padding: 24px;
+  }
+  #operation .row {
+    gap: 6px;
+  }
+  #operation .primary {
+    font-size: 14px;
+    padding: 10px 18px;
+  }
+  .switch {
+    min-width: 44px;
+  }
+  .leafkeys .switch {
+    padding: 0 13px;
+  }
+  .keepsake {
+    grid-template-columns: 1.25fr 1fr;
+    gap: 36px;
+  }
+  .keepsake .row {
+    gap: 12px;
+  }
+  .keepsake .primary {
+    padding: 10px 14px;
+    font-size: 14px;
+  }
+  .flight .brand span {
+    display: none;
+  }
+}
+@media (max-aspect-ratio: 92/100) {
+  .home #tint {
+    background: linear-gradient(
+      #fff2d931,
+      transparent 30%,
+      #fff0cf8c 43%,
+      #ffe8bed9 53%,
+      #ffdfbddd 69%,
+      #ffd69f72 82%,
+      #0a192bc2
+    );
+    backdrop-filter: none;
+  }
+  #opening {
+    left: 6%;
+    top: 49%;
+    width: 88%;
+    text-align: center;
+    transform: none;
+  }
+  .eyebrow {
+    font-size: 10px;
+  }
+  #opening .eyebrow,
+  #opening .row {
+    justify-content: center;
+  }
+  #opening .eyebrow:after {
+    content: '';
+    height: 1px;
+    width: 46px;
+    background: currentColor;
+  }
+  #opening h1 {
+    font-size: min(15.6vw, 10vh);
+    margin: 1.6vh 0;
+  }
+  :lang(zh-Hans) #opening h1 {
+    font-size: min(14vw, 9vh);
+    margin: 1.8vh 0;
+  }
+  #opening p {
+    font-size: clamp(18px, 2.7vh, 27px);
+    margin: auto;
+    max-width: 18em;
+  }
+  :lang(zh-Hans) #opening p {
+    font-size: clamp(16px, 2.2vh, 22px);
+  }
+  #opening .row {
+    margin-top: 3vh;
+  }
+  #opening .primary {
+    min-height: 48px;
+    font-size: 15px;
+    padding: 10px 20px;
+  }
+  .final {
+    width: 94%;
+    margin: auto;
+  }
+  .return #tint {
+    background: #061629b8;
+  }
+}
+@media (max-width: 760px) {
+  :root {
+    --pad: 16px;
+    --top: max(14px, env(safe-area-inset-top));
+  }
+  nav {
+    gap: 7px;
+  }
+  .brand {
+    font-size: 10px;
+    gap: 5px;
+    letter-spacing: 0.17em;
+  }
+  .brand svg {
+    width: 49px;
+  }
+  .ico,
+  .language {
+    height: 38px;
+    min-width: 38px;
+  }
+  .language {
+    min-width: 50px;
+    padding: 0 8px;
+  }
+  body:not(.home) .brand span {
+    display: none;
+  }
+  #opening .primary svg:last-child {
+    display: none;
+  }
+  footer,
+  footer a {
+    font-size: 11px;
+  }
+  footer {
+    bottom: max(19px, env(safe-area-inset-bottom));
+  }
+  footer a {
+    gap: 5px;
+  }
+  footer svg {
+    width: 15px;
+    height: 15px;
+  }
+  .scroll {
+    padding: calc(var(--top) + 51px) var(--pad) max(20px, env(safe-area-inset-bottom));
+  }
+  .spread,
+  .keepsake {
+    grid-template-columns: 1fr;
+    width: min(100%, 530px);
+  }
+  .sheet {
+    padding: 24px 24px 20px;
+    border-radius: 6px 6px 0 0;
+  }
+  .sheet:before {
+    height: 4px;
+    top: 9px;
+  }
+  .cap,
+  :lang(zh-Hans) .cap {
+    font-size: 10px;
+  }
+  .seal {
+    width: 41px;
+    height: 41px;
+    position: absolute;
+    right: 20px;
+    top: 22px;
+  }
+  .seal svg {
+    width: 31px;
+  }
+  .lettertop {
+    margin: 2px 40px 12px 0;
+  }
+  .sheet h2 {
+    font-size: 29px;
+  }
+  .sheet p,
+  .sheet em,
+  :lang(zh-Hans) .sheet p,
+  :lang(zh-Hans) .sheet em {
+    font-size: 18px;
+    line-height: 1.22;
+    margin-top: 13px;
+  }
+  :lang(zh-Hans) .sheet p,
+  :lang(zh-Hans) .sheet em {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .cabinet {
+    border-radius: 0 0 6px 6px;
+    padding: 14px 18px 20px;
+  }
+  #instrument {
+    max-height: 25vh;
+  }
+  #operation {
+    gap: 12px;
+  }
+  #operation p {
+    font-size: 14px;
+    line-height: 1.36;
+  }
+  .switch {
+    min-width: 42px;
+    min-height: 42px;
+  }
+  .leafkeys .switch {
+    padding: 0 11px;
+    font-size: 18px;
+  }
+  .years {
+    gap: 7px;
+    font-size: 13px;
+  }
+  #waybill {
+    top: calc(var(--top) + 50px);
+  }
+  #pilot {
+    width: calc(100% - 32px);
+    max-width: 420px;
+    gap: 8px;
+    justify-content: space-between;
+    bottom: max(16px, env(safe-area-inset-bottom));
+    padding: 10px 10px 10px 18px;
+  }
+  .directions strong {
+    font-size: 14px;
+  }
+  .directions small {
+    font-size: 11px;
+  }
+  .glide {
+    padding: 0 13px;
+    gap: 4px;
+  }
+  kbd {
+    display: none;
+  }
+  #notice {
+    bottom: 100px;
+    font-size: 13px;
+  }
+  .mark {
+    max-width: 16vw;
+  }
+  .mark.edge {
+    width: 38px;
+  }
+  .mark.edge:before {
+    right: 8px;
+    top: 9px;
+    width: 12px;
+    height: 12px;
+  }
+  .keepsake {
+    gap: 20px;
+  }
+  #card {
+    width: 96%;
+    margin: 0 auto;
+    transform: none;
+  }
+  .keepsake > div {
+    padding: 0 12px;
+  }
+  .keepsake h2 {
+    font-size: 32px;
+    margin: 10px 0;
+  }
+  .keepsake p {
+    font-size: 14px;
+  }
+  .choices {
+    margin: 13px 0;
+  }
+  .option {
+    font-size: 13px;
+    min-height: 35px;
+    padding: 6px 10px;
+  }
+  .sign {
+    margin-bottom: 14px;
+  }
+  dialog {
+    padding: 18px 24px 24px;
+  }
+  dialog h2 {
+    font-size: 34px;
+  }
+  dialog p {
+    font-size: 15px;
+  }
+}
+@media (max-height: 620px) and (orientation: landscape) {
+  :root {
+    --top: 8px;
+    --pad: 16px;
+  }
+  .scroll {
+    padding: 56px var(--pad) 14px;
+  }
+  .spread {
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    max-width: 900px;
+  }
+  .sheet,
+  .cabinet {
+    padding: 20px;
+  }
+  .seal {
+    display: none;
+  }
+  .lettertop {
+    margin: 3px 0 8px;
+  }
+  .sheet h2 {
+    font-size: 25px;
+  }
+  .sheet p,
+  .sheet em,
+  :lang(zh-Hans) .sheet p,
+  :lang(zh-Hans) .sheet em {
+    font-size: 16px;
+    line-height: 1.18;
+    margin-top: 10px;
+  }
+  #opening {
+    top: 46%;
+  }
+  #opening .row {
+    margin-top: 14px;
+  }
+  #opening .primary {
+    min-height: 40px;
+    font-size: 14px;
+    padding: 8px 17px;
+  }
+  #opening h1 {
+    font-size: 13vh;
+    margin: 8px 0;
+  }
+  #opening p,
+  :lang(zh-Hans) #opening p {
+    font-size: 16px;
+    line-height: 1.2;
+  }
+  footer {
+    bottom: 10px;
+    font-size: 12px;
+  }
+  #waybill {
+    top: var(--top);
+  }
+  #pilot {
+    bottom: 8px;
+    padding: 5px 9px 5px 17px;
+  }
+  .directions small {
+    display: none;
+  }
+  .glide {
+    min-height: 34px;
+  }
+  #operation p {
+    font-size: 13px;
+  }
+  #operation {
+    gap: 9px;
+  }
+  #instrument {
+    max-height: 33vh;
+  }
+  .switch,
+  #operation .primary {
+    min-height: 36px;
+    padding: 5px 12px;
+  }
+  .primary {
+    min-height: 42px;
+  }
+  #notice {
+    bottom: 65px;
+  }
+}
+@media (max-width: 370px) {
+  .brand span {
+    display: none;
+  }
+  footer,
+  footer a {
+    font-size: 10px;
+  }
+  .row {
+    gap: 11px;
+  }
+  .directions small {
+    display: none;
+  }
+  .glide {
+    font-size: 13px;
+  }
+  .glide svg {
+    display: none;
+  }
+  .sheet,
+  .cabinet {
+    padding: 20px 16px;
+  }
+  #operation .primary {
+    padding: 10px 14px;
+  }
+  #opening .primary {
+    padding: 10px 14px;
+  }
+  .stamp span {
+    width: 75%;
+    height: 84%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+body:not(.home) #hall-link,
+.home .brand,
+.loading header {
+  display: none;
+}
