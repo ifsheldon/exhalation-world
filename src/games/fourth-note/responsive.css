@@ -1,0 +1,541 @@
+@media (max-width: 900px) {
+  .overture {
+    left: 6vw;
+  }
+  #panel {
+    gap: 18px;
+  }
+  #task {
+    max-width: 46%;
+  }
+  #voice p {
+    font-size: 14px;
+  }
+  .primary,
+  .secondary {
+    padding: 0 16px;
+  }
+  .instrument {
+    padding: 14px 16px;
+  }
+}
+@media (max-width: 720px) and (orientation: portrait) {
+  :root {
+    --gap: 20px;
+  }
+  #cover {
+    background-size:
+      100% 100%,
+      100% 100%,
+      auto 66%;
+    background-position:
+      center,
+      center,
+      51% 0;
+    background-image:
+      linear-gradient(0deg, #061215 34%, #061215dc 41%, transparent 68%, #020a0d86),
+      linear-gradient(90deg, #06121560, transparent 80%), var(--art);
+  }
+  header {
+    top: max(12px, env(safe-area-inset-top));
+  }
+  #brand {
+    gap: 8px;
+    letter-spacing: 0.13em;
+    font-size: 10px;
+  }
+  #brand svg {
+    width: 35px;
+    height: 35px;
+  }
+  #tools button {
+    min-width: 26px;
+  }
+  #tools svg {
+    width: 19px;
+  }
+  #modes button {
+    font-size: 10px;
+    min-height: 38px;
+    gap: 5px;
+  }
+  #modes svg {
+    display: none;
+  }
+  [data-act='fullscreen'] {
+    display: none;
+  }
+  .overture {
+    top: auto;
+    bottom: max(10%, 50px);
+    transform: none;
+    max-width: calc(100% - 2 * var(--gap));
+    left: var(--gap);
+  }
+  h1 {
+    font-size: clamp(54px, 17vw, 112px);
+    margin: 9px 0 10px;
+  }
+  .overture p {
+    font-size: clamp(20px, 5.6vw, 26px);
+    max-width: 16.8em;
+  }
+  .choices {
+    gap: 9px;
+    margin-top: 22px;
+  }
+  .primary,
+  .secondary {
+    gap: 9px;
+    font-size: 13px;
+    padding: 0 14px;
+    min-height: 46px;
+  }
+  .choices button {
+    flex: 1;
+    white-space: nowrap;
+  }
+  footer {
+    bottom: max(19px, env(safe-area-inset-bottom));
+  }
+  .cap,
+  footer span {
+    font-size: 10px;
+  }
+  .fillet {
+    letter-spacing: 0.17em;
+  }
+  .fillet:before {
+    width: 34px;
+  }
+  #panel {
+    bottom: max(18px, env(safe-area-inset-bottom));
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+  #cinema {
+    background: linear-gradient(0deg, #041114 0%, #041114ec 22%, #020b0e99 36%, transparent 55%);
+  }
+  #task {
+    max-width: 100%;
+    align-items: stretch;
+    gap: 9px;
+  }
+  #task .flex {
+    justify-content: space-between;
+  }
+  #task .primary {
+    justify-content: center;
+  }
+  .instrument {
+    width: 100%;
+    gap: 5px;
+    padding: 12px 14px;
+  }
+  .keys button {
+    min-height: 42px;
+  }
+  #voice h2 {
+    font-size: 31px;
+    margin: 4px 0;
+  }
+  #voice p {
+    line-height: 1.4;
+  }
+  #controls {
+    top: 63px;
+  }
+  #controls button,
+  #controls .mini {
+    min-height: 34px;
+    min-width: 34px;
+  }
+  .free #panel {
+    align-items: stretch;
+    gap: 10px;
+  }
+  .free #cinema {
+    background: linear-gradient(0deg, #020a0eea, transparent 28%);
+  }
+  .free #voice h2 {
+    display: none;
+  }
+  .free #voice p {
+    font-size: 13px;
+  }
+  .free #task .secondary {
+    min-height: 38px;
+  }
+  #toast {
+    top: 16%;
+    width: max-content;
+    font-size: 13px;
+  }
+}
+@media (max-height: 620px) {
+  :root {
+    --gap: 20px;
+  }
+  header {
+    top: 5px;
+  }
+  #intro footer {
+    bottom: 10px;
+  }
+  .overture {
+    left: 5vw;
+  }
+  h1 {
+    font-size: clamp(47px, 12vh, 76px);
+    margin: 4px 0 9px;
+  }
+  .overture p {
+    font-size: 19px;
+  }
+  .choices {
+    margin-top: 16px;
+    gap: 8px;
+  }
+  #panel {
+    bottom: 12px;
+  }
+  #voice h2 {
+    font-size: 27px;
+    margin: 3px 0;
+  }
+  #voice p {
+    font-size: 13px;
+    line-height: 1.35;
+  }
+  .mini,
+  .cap {
+    font-size: 9px;
+  }
+  #controls {
+    top: 51px;
+  }
+  #cinema {
+    background: linear-gradient(0deg, #041114 0%, #041114ed 19%, transparent 58%);
+  }
+  .instrument {
+    gap: 4px;
+    padding: 9px 14px;
+  }
+  .keys button {
+    min-height: 34px;
+  }
+  #task {
+    gap: 7px;
+  }
+  .primary,
+  .secondary {
+    min-height: 38px;
+    font-size: 13px;
+    padding: 0 12px;
+  }
+  #touchpad {
+    bottom: 92px;
+  }
+}
+@media (max-width: 370px) {
+  :root {
+    --gap: 13px;
+  }
+  .choices button {
+    padding-inline: 8px;
+    font-size: 12px;
+    gap: 6px;
+  }
+  .choices svg {
+    width: 15px;
+  }
+  #voice .cap {
+    letter-spacing: 0.1em;
+    gap: 6px;
+  }
+  .ticks i {
+    width: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before {
+    animation: none !important;
+    transition: none !important;
+  }
+  #iris {
+    display: none;
+  }
+}
+
+/* Live title portrait and the optional, uninterrupted inspection. */
+.home.live #cover {
+  --art: none;
+  background-color: transparent;
+}
+.home.live #vignette {
+  background: linear-gradient(90deg, #041316dd 10%, #04131677 32%, transparent 66%);
+}
+body.watching #markers {
+  display: none;
+}
+body.watching #world {
+  cursor: default;
+}
+body.watching #panel {
+  align-items: flex-end;
+}
+body.watching #voice h2 {
+  display: block;
+  font-size: clamp(26px, 2.6vw, 46px);
+  font-style: italic;
+  margin: 10px 0 0;
+}
+body.watching #cinema {
+  background: linear-gradient(
+    0deg,
+    #020b0eee 0%,
+    #03101499 18%,
+    transparent 34%,
+    transparent 87%,
+    #02101599 100%
+  );
+}
+body.watching #controls {
+  inset: auto 0 0;
+  display: block;
+  height: 2px;
+  background: #dba96233;
+}
+#transport {
+  background: var(--g);
+  height: 100%;
+  transform-origin: left;
+}
+@media (max-width: 990px) and (orientation: landscape) {
+  #task .flex:has([data-act='watch']) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 7px;
+  }
+}
+@media (max-width: 720px) and (orientation: portrait) {
+  #task .flex:has([data-act='watch']) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  #task .flex:has([data-act='watch']) button {
+    gap: 5px;
+    min-width: 0;
+    padding: 0 4px;
+    font-size: 12px;
+  }
+  .home.live #vignette {
+    background: linear-gradient(0deg, #041316, transparent 65%);
+  }
+  body.watching #panel {
+    align-items: stretch;
+  }
+}
+
+/* Keep the language control available even during a cut or an open dialog. */
+button[data-act='language'] {
+  color: var(--g);
+  background: #07141775;
+  border: 1px solid #eac08570;
+  border-radius: 3px;
+  min-height: 36px;
+  width: 48px;
+  font: 600 13px/1.4 var(--sans);
+  letter-spacing: 0.05em;
+}
+button[data-act='language']:hover {
+  border-color: var(--g);
+  background: #152b2d;
+}
+dialog [data-act='language'] {
+  position: absolute;
+  top: 21px;
+  right: 69px;
+}
+dialog #content > .cap {
+  padding-right: 106px;
+  min-height: 21px;
+}
+body.watching header {
+  display: flex;
+  justify-content: flex-end;
+}
+body.watching :is(#brand, #modes, #tools button:not([data-act='language'])) {
+  display: none;
+}
+noscript {
+  position: fixed;
+  bottom: 1rem;
+  left: 1rem;
+  right: 1rem;
+  background: var(--night);
+  padding: 1rem;
+  z-index: 6;
+}
+noscript a {
+  color: var(--g);
+}
+
+html:lang(zh-Hans) {
+  --serif: 'Songti SC', 'STSong', 'Noto Serif CJK SC', 'Source Han Serif SC', SimSun, serif;
+  --sans: 'DM Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+  line-break: strict;
+}
+:lang(zh-Hans) h1 {
+  letter-spacing: 0.105em;
+  line-height: 1.2;
+  margin: 18px 0 24px -0.024em;
+}
+:lang(zh-Hans) .overture p {
+  font-style: normal;
+  line-height: 1.68;
+  max-width: 19em;
+  letter-spacing: 0.035em;
+  text-wrap: balance;
+  font-size: clamp(19px, 1.62vw, 28px);
+}
+:lang(zh-Hans) .overture .primary,
+:lang(zh-Hans) .overture .secondary {
+  min-width: 150px;
+}
+:lang(zh-Hans) h2,
+:lang(zh-Hans) h3,
+:lang(zh-Hans) .index b {
+  letter-spacing: 0.055em;
+  line-height: 1.28;
+}
+:lang(zh-Hans) #voice h2 {
+  font-size: clamp(30px, 2.96vw, 54px);
+  letter-spacing: 0.045em;
+  line-height: 1.28;
+  margin: 10px 0 8px;
+}
+body.watching:lang(zh-Hans) #voice h2 {
+  font-style: normal;
+  font-size: clamp(23px, 2.2vw, 36px);
+  line-height: 1.5;
+}
+:lang(zh-Hans) #voice p,
+:lang(zh-Hans) dialog p {
+  letter-spacing: 0.028em;
+  line-height: 1.75;
+}
+:lang(zh-Hans) .cap,
+:lang(zh-Hans) .mini,
+:lang(zh-Hans) #modes button {
+  font-size: 12px;
+}
+:lang(zh-Hans) #tools button,
+:lang(zh-Hans) .primary,
+:lang(zh-Hans) .secondary {
+  letter-spacing: 0.075em;
+}
+:lang(zh-Hans) dialog h2 {
+  font-size: 34px;
+}
+:lang(zh-Hans) dialog h3 {
+  font-size: 23px;
+}
+:lang(zh-Hans) .index b {
+  font-size: 19px;
+}
+:lang(zh-Hans) .keys button,
+:lang(zh-Hans) .note {
+  font-family: Cormorant, Georgia, serif;
+}
+@media (max-width: 1100px) {
+  #tools button span {
+    display: none;
+  }
+  #tools {
+    gap: 14px;
+  }
+}
+@media (max-width: 840px) {
+  #tools {
+    gap: 9px;
+  }
+  #modes button {
+    padding-inline: 10px;
+  }
+  body:not(.home) #brand {
+    display: none;
+  }
+  #modes {
+    position: static;
+    transform: none;
+  }
+  #tools button[data-act='language'] {
+    width: 42px;
+  }
+}
+@media (max-width: 720px) and (orientation: portrait) {
+  :lang(zh-Hans) h1 {
+    margin: 9px 0 12px;
+    font-size: clamp(55px, 18vw, 104px);
+  }
+  :lang(zh-Hans) .overture p {
+    font-size: clamp(17px, 4.4vw, 23px);
+    line-height: 1.65;
+  }
+  :lang(zh-Hans) .overture .primary,
+  :lang(zh-Hans) .overture .secondary {
+    min-width: 0;
+  }
+  :lang(zh-Hans) .cap,
+  :lang(zh-Hans) .mini {
+    font-size: 11px;
+  }
+  :lang(zh-Hans) #voice h2 {
+    font-size: 26px;
+    margin: 6px 0 5px;
+  }
+  :lang(zh-Hans) #voice p {
+    line-height: 1.55;
+  }
+  :lang(zh-Hans) .free #voice p {
+    letter-spacing: 0;
+  }
+}
+@media (max-width: 370px) {
+  #tools {
+    gap: 6px;
+  }
+  #modes button {
+    padding-inline: 6px;
+    font-size: 9px;
+  }
+  :lang(zh-Hans) #brand {
+    font-size: 9px;
+    letter-spacing: 0.08em;
+  }
+}
+@media (max-height: 620px) {
+  :lang(zh-Hans) h1 {
+    margin: 8px 0 10px;
+    font-size: clamp(43px, 12vh, 72px);
+  }
+  :lang(zh-Hans) .overture p {
+    font-size: 16px;
+    line-height: 1.48;
+  }
+  :lang(zh-Hans) #voice h2 {
+    font-size: 22px;
+    margin: 3px 0 4px;
+  }
+  :lang(zh-Hans) #voice p {
+    line-height: 1.44;
+  }
+  :lang(zh-Hans) .mini,
+  :lang(zh-Hans) .cap {
+    font-size: 10px;
+  }
+}

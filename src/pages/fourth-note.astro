@@ -1,0 +1,154 @@
+---
+import Page from '../layouts/Page.astro'
+import WorkshopSymbols from '../components/WorkshopSymbols.astro'
+import HomeLink from '../components/HomeLink.astro'
+import { routes, siteLink } from '../lib/site'
+import modelUrl from '../games/fourth-note/workshop.glb?url'
+import cover from '../games/fourth-note/cover.jpg'
+import '../games/fourth-note/style.css'
+import '../games/fourth-note/responsive.css'
+---
+
+<Page title="Exhalation · The Fourth Note" theme="#081518" bodyClass="home">
+  <WorkshopSymbols />
+  <canvas id="world" data-model={modelUrl} data-aria="canvas"></canvas>
+  <div id="vignette"></div>
+  <div id="markers" data-aria="instruments"></div>
+  <div id="cover" style={{ '--poster': `url(${cover.src})` }}></div>
+  <header>
+    <HomeLink />
+    <button id="brand" data-tip="titleScreen" data-aria="titleScreen" data-act="title">
+      <svg>
+        <use href="#seal" />
+      </svg>
+      <span id="brandText" data-t="credit"></span>
+    </button>
+    <div id="modes">
+      <button data-act="story">
+        <svg>
+          <use href="#pages" />
+        </svg>
+        <span data-t="story"></span>
+      </button>
+      <button data-act="explore">
+        <svg>
+          <use href="#compass" />
+        </svg>
+        <span data-t="explore"></span>
+      </button>
+    </div>
+    <div id="tools">
+      <button data-act="journal" data-tip="journalTip" data-aria="journalTitle">
+        <svg>
+          <use href="#book" />
+        </svg>
+        <span data-t="journal"></span>
+      </button>
+      <button data-act="sound" data-tip="toggleSound" data-aria="toggleSound" aria-pressed="true">
+        <i class="waves">
+          <i></i>
+          <i></i>
+          <i></i>
+          <i></i>
+          <i></i>
+        </i>
+        <span data-t="soundOn"></span>
+      </button>
+      <button
+        data-act="language"
+        aria-keyshortcuts="L"
+        data-t="language"
+        data-aria="switchLanguage"
+        data-tip="switchLanguage"
+      ></button>
+      <button data-act="help" data-tip="settings" data-aria="settings">
+        <svg>
+          <use href="#help" />
+        </svg>
+      </button>
+      <button data-act="fullscreen" data-tip="fullscreen" data-aria="fullscreen">
+        <svg>
+          <use href="#screen" />
+        </svg>
+      </button>
+    </div>
+  </header>
+  <section id="intro">
+    <div class="overture">
+      <div class="cap fillet" data-t="ending"></div>
+      <h1 data-t="work"></h1>
+      <p data-t="opening"></p>
+      <div class="choices">
+        <button class="primary" data-act="begin" disabled>
+          <span id="begin" data-t="loading"></span>
+          <svg>
+            <use href="#next" />
+          </svg>
+        </button>
+        <button class="secondary" data-act="start-free" disabled>
+          <svg>
+            <use href="#compass" />
+          </svg>
+          <span data-t="startFree"></span>
+        </button>
+      </div>
+      <div id="load" role="status"></div>
+    </div>
+    <footer>
+      <a class="cap" data-gallery href={routes.gallery}>
+        <span data-t="stills"></span>{' '}
+        <svg>
+          <use href="#next" />
+        </svg>
+      </a>
+      <a class="cap" data-post href={routes.post}>
+        <span data-t="airPost"></span>{' '}
+        <svg>
+          <use href="#next" />
+        </svg>
+      </a>
+      <span class="headphones">
+        <svg>
+          <use href="#ear" />
+        </svg>
+        <span data-t="headphones"></span>
+      </span>
+    </footer>
+  </section>
+  <main hidden>
+    <div id="cinema"></div>
+    <div id="controls"></div>
+    <section id="panel">
+      <div id="voice" aria-live="polite"></div>
+      <div id="task"></div>
+    </section>
+    <div id="touchpad" hidden data-aria="joystick">
+      <div></div>
+    </div>
+    <div id="toast" role="status"></div>
+  </main>
+  <dialog aria-labelledby="heading">
+    <button
+      data-act="language"
+      aria-keyshortcuts="L"
+      data-t="language"
+      data-aria="switchLanguage"
+      data-tip="switchLanguage"
+    ></button>
+    <button class="close" data-act="close" data-aria="close">
+      <svg>
+        <use href="#cross" />
+      </svg>
+    </button>
+    <div id="content"></div>
+  </dialog>
+  <noscript>
+    This interactive story requires JavaScript. <a href={routes.gallery}>Open the gallery</a>
+    <p lang="zh-Hans">
+      此互动故事需要 JavaScript。<a href={siteLink('gallery', 'zh-Hans')}>打开图集</a>
+    </p>
+  </noscript>
+  <script>
+    import '../games/fourth-note/play'
+  </script>
+</Page>
